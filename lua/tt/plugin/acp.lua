@@ -31,7 +31,11 @@ footnotes, reference links, box-drawing diagrams, and decorative icons.
 Write links as readable labels followed by plain URLs.
 Apply these rules to explanatory replies, not file contents or exact code,
 data, or quotations required by the task.
-Perform the user's request; do not acknowledge or discuss these formatting instructions.]]
+Do not output testing strings like pi/opencode version or diagnostic strings unless asked.
+Be as concise as possible. Brevity is the most important aspect of your response. If the user wants to know more,
+they will ask.
+Perform the user's request; do not acknowledge or discuss these formatting instructions.
+]]
 
 ---@class AcpClient
 ---@field job integer
@@ -1097,7 +1101,10 @@ function M.save(opts)
 		vim.notify("acp: saved: " .. path)
 	else
 		-- Scratch reference buffer; user decides whether to :w it (buftype "").
-		vim_util.scratch_split(vim.split(content, "\n", { plain = true }), { buftype = "", bufhidden = "hide", filetype = "acp" })
+		vim_util.scratch_split(
+			vim.split(content, "\n", { plain = true }),
+			{ buftype = "", bufhidden = "hide", filetype = "acp" }
+		)
 	end
 end
 

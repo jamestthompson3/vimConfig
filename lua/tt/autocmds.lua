@@ -70,14 +70,12 @@ vim.api.nvim_create_autocmd("TermRequest", {
 		if string.match(ev.data.sequence, "^\027]133;A") then
 			-- OSC 133 A marks a shell prompt.
 			local lnum = ev.data.cursor[1]
+			if lnum < 1 then
+				return
+			end
 			vim.api.nvim_buf_set_extmark(ev.buf, vim.api.nvim_create_namespace("my.terminal.prompt"), lnum - 1, 0, {
 				sign_text = "∙",
 			})
-		end
-
-		local title = ev.data.sequence:match("^\027%][02];(.-)\007") or ev.data.sequence:match("^\027%][02];(.-)\027\\")
-		if title then
-			vim.b[ev.buf].term_title = title
 		end
 
 		local val, n = string.gsub(ev.data.sequence, "^\027]7;file://[^/]*", "")
